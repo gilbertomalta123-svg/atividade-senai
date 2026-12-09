@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +13,8 @@
             font-family: Arial, sans-serif;
         }
 
+        html { scroll-behavior: smooth; }
+
         body {
             background: #f5f9fa;
             color: #222;
@@ -26,34 +27,38 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
 
         .logo {
             font-size: 27px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
-        .logo span {
-            color: #ffcf40;
+        .logo span { color: #ffcf40; }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 25px;
             font-weight: bold;
         }
 
-        nav a:hover {
-            color: #ffcf40;
-        }
+        nav a:hover { color: #ffcf40; }
 
         .banner {
-            height: 450px;
+            min-height: 450px;
             background:
-            linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
-            url("2074f95d-ae11-4b43-94da-d4f8eee99f8a.png")
-            center/cover;
+                linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+                url("2074f95d-ae11-4b43-94da-d4f8eee99f8a.png")
+                center/cover;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -74,6 +79,7 @@
         }
 
         .botao {
+            display: inline-block;
             background: #ffcf40;
             color: #003d4b;
             padding: 14px 30px;
@@ -81,28 +87,29 @@
             text-decoration: none;
             font-weight: bold;
             transition: .3s;
+            border: 0;
+            cursor: pointer;
         }
 
         .botao:hover {
             background: white;
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
-        .categorias {
+        .categorias, .produtos {
             padding: 50px 8%;
             text-align: center;
         }
 
-        .categorias h2,
-        .produtos h2 {
+        .categorias h2, .produtos h2, .checkout h2 {
             font-size: 32px;
             color: #007c91;
             margin-bottom: 30px;
         }
 
-        .categoria-container {
+        .categoria-container, .produto-container {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 25px;
         }
 
@@ -114,8 +121,8 @@
             transition: .3s;
         }
 
-        .categoria:hover {
-            transform: translateY(-7px);
+        .categoria:hover, .produto:hover {
+            transform: translateY(-5px);
         }
 
         .categoria .icone {
@@ -123,22 +130,9 @@
             margin-bottom: 15px;
         }
 
-        .categoria h3 {
-            color: #007c91;
-            margin-bottom: 10px;
-        }
+        .categoria h3 { color: #007c91; margin-bottom: 10px; }
 
-        .produtos {
-            padding: 50px 8%;
-            text-align: center;
-            background: #eaf5f5;
-        }
-
-        .produto-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
+        .produtos { background: #eaf5f5; }
 
         .produto {
             background: white;
@@ -148,23 +142,16 @@
             transition: .3s;
         }
 
-        .produto:hover {
-            transform: translateY(-7px);
-        }
-
         .produto img {
-            width: 35%;
+            width: 100%;
             height: 220px;
-            object-fit: cover;
+            object-fit: contain;
+            background: #fff;
+            padding: 12px;
         }
 
-        .produto-info {
-            padding: 20px;
-        }
-
-        .produto h3 {
-            margin-bottom: 10px;
-        }
+        .produto-info { padding: 20px; }
+        .produto h3 { margin-bottom: 10px; }
 
         .preco {
             color: #007c91;
@@ -173,7 +160,7 @@
             margin-bottom: 15px;
         }
 
-        .produto button {
+        .produto button, .checkout button {
             background: #007c91;
             color: white;
             border: none;
@@ -183,9 +170,7 @@
             font-weight: bold;
         }
 
-        .produto button:hover {
-            background: #005665;
-        }
+        .produto button:hover, .checkout button:hover { background: #005665; }
 
         .promocao {
             padding: 55px 20px;
@@ -194,13 +179,75 @@
             color: white;
         }
 
-        .promocao h2 {
-            font-size: 30px;
-            margin-bottom: 15px;
+        .promocao h2 { font-size: 30px; margin-bottom: 15px; }
+        .promocao p { margin-bottom: 25px; }
+
+        .checkout {
+            padding: 55px 8%;
+            text-align: center;
+            background: #f5f9fa;
         }
 
-        .promocao p {
-            margin-bottom: 25px;
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1050px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .carrinho, .dados-cliente {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        .carrinho h3, .dados-cliente h3 {
+            color: #007c91;
+            margin-bottom: 18px;
+        }
+
+        .item-carrinho {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .item-carrinho button {
+            padding: 7px 11px;
+            background: #b83232;
+        }
+
+        .item-carrinho button:hover { background: #8f2222; }
+
+        #total {
+            margin-top: 22px;
+            color: #007c91;
+            text-align: right;
+        }
+
+        .checkout input, .checkout select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .checkout form button { width: 100%; }
+
+        #mensagem {
+            margin-top: 18px;
+            color: #007c91;
+            font-weight: bold;
+            line-height: 1.5;
         }
 
         footer {
@@ -210,48 +257,34 @@
             padding: 25px;
         }
 
-        footer p {
-            margin: 8px;
-        }
+        footer p { margin: 8px; }
 
         @media (max-width: 768px) {
             header {
                 flex-direction: column;
-                gap: 20px;
+                text-align: center;
             }
 
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
+            nav { justify-content: center; }
 
-            nav a {
-                margin: 0;
-            }
-
-            .banner h1 {
-                font-size: 32px;
-            }
-
-            .categoria-container,
-            .produto-container {
+            .banner h1 { font-size: 32px; }
+            .categoria-container, .produto-container, .checkout-container {
                 grid-template-columns: 1fr;
             }
+
+            .categorias, .produtos, .checkout { padding: 40px 5%; }
         }
     </style>
 </head>
 
 <body>
-
     <header>
         <div class="logo">BEACH<span>SPORT</span> 🏖️</div>
-
         <nav>
             <a href="#inicio">Início</a>
             <a href="#categorias">Categorias</a>
             <a href="#produtos">Produtos</a>
+            <a href="#checkout">Carrinho 🛒 (<span id="contador-carrinho">0</span>)</a>
             <a href="#contacto">Contacto</a>
         </nav>
     </header>
@@ -264,67 +297,54 @@
 
     <section class="categorias" id="categorias">
         <h2>As Nossas Categorias</h2>
-
         <div class="categoria-container">
-
             <div class="categoria">
                 <div class="icone">👕</div>
                 <h3>Roupas Desportivas</h3>
                 <p>Camisolas, calções e roupas confortáveis para a praia.</p>
             </div>
-
             <div class="categoria">
                 <div class="icone">⚽</div>
                 <h3>Bolas</h3>
                 <p>Bolas de futebol de praia, voleibol e futevólei.</p>
             </div>
-
             <div class="categoria">
                 <div class="icone">🏐</div>
                 <h3>Equipamentos</h3>
                 <p>Redes, óculos, acessórios e equipamentos desportivos.</p>
             </div>
-
         </div>
     </section>
 
     <section class="produtos" id="produtos">
         <h2>Produtos em Destaque</h2>
-
         <div class="produto-container">
-
             <div class="produto">
-                <img src="C:\Users\EJJ8NL106\Desktop\atividade-senai\shopping (1).webp" alt="Camisa termica Nike ">
-           
-
+                <img src="shopping (1).webp" alt="Camisa térmica">
                 <div class="produto-info">
-                    <h3>Camisa termica </h3>
+                    <h3>Camisa Térmica</h3>
                     <p class="preco">R$ 140,00</p>
-                    <button>Comprar</button>
+                    <button type="button" onclick="adicionarCarrinho('Camisa Térmica', 140.00)">Comprar</button>
                 </div>
             </div>
 
             <div class="produto">
-               <img src="C:\Users\EJJ8NL106\Desktop\atividade-senai\shopping.webp"
-                  alt="Bola de Futevolei Odissey">
+                <img src="shopping.webp" alt="Bola de praia">
                 <div class="produto-info">
                     <h3>Bola de Praia</h3>
                     <p class="preco">R$ 99,90</p>
-                    <button>Comprar</button>
+                    <button type="button" onclick="adicionarCarrinho('Bola de Praia', 99.90)">Comprar</button>
                 </div>
             </div>
 
             <div class="produto">
-                <img src="C:\Users\EJJ8NL106\Desktop\atividade-senai\0000.webp"
-                     alt="Equipamento desportivo">
-
+                <img src="0000.webp" alt="Equipamento de voleibol">
                 <div class="produto-info">
                     <h3>Equipamento de Voleibol</h3>
                     <p class="preco">R$ 149,90</p>
-                    <button>Comprar</button>
+                    <button type="button" onclick="adicionarCarrinho('Equipamento de Voleibol', 149.90)">Comprar</button>
                 </div>
             </div>
-
         </div>
     </section>
 
@@ -334,6 +354,38 @@
         <a href="#produtos" class="botao">Explorar Loja</a>
     </section>
 
+    <section id="checkout" class="checkout">
+        <h2>🛒 Finalizar Compra</h2>
+        <div class="checkout-container">
+            <div class="carrinho">
+                <h3>Seus Produtos</h3>
+                <div id="lista-carrinho">
+                    <p>Seu carrinho está vazio.</p>
+                </div>
+                <h3 id="total">Total: R$ 0,00</h3>
+            </div>
+
+            <div class="dados-cliente">
+                <h3>Dados para Entrega</h3>
+                <form id="form-compra">
+                    <input type="text" id="nome" placeholder="Nome completo" required>
+                    <input type="email" id="email" placeholder="E-mail" required>
+                    <input type="text" id="endereco" placeholder="Endereço completo" required>
+                    <input type="text" id="cidade" placeholder="Cidade" required>
+                    <input type="text" id="cep" placeholder="CEP" required>
+                    <select id="pagamento" required>
+                        <option value="">Selecione a forma de pagamento</option>
+                        <option value="Pix">Pix</option>
+                        <option value="Cartão">Cartão</option>
+                        <option value="Dinheiro na entrega">Dinheiro na entrega</option>
+                    </select>
+                    <button type="submit">Finalizar Pedido</button>
+                </form>
+                <p id="mensagem" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
+
     <footer id="contacto">
         <h2>BEACHSPORT 🏖️</h2>
         <p>A tua loja de desporto de praia!</p>
@@ -341,6 +393,88 @@
         <p>© 2026 BeachSport - Todos os direitos reservados.</p>
     </footer>
 
+    <script>
+        const carrinho = [];
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function adicionarCarrinho(nome, preco) {
+            carrinho.push({ nome, preco });
+            atualizarCarrinho();
+            document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function removerProduto(indice) {
+            carrinho.splice(indice, 1);
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const lista = document.getElementById('lista-carrinho');
+            const totalElemento = document.getElementById('total');
+            const contador = document.getElementById('contador-carrinho');
+
+            lista.innerHTML = '';
+            let soma = 0;
+
+            if (carrinho.length === 0) {
+                lista.innerHTML = '<p>Seu carrinho está vazio.</p>';
+            } else {
+                carrinho.forEach((produto, indice) => {
+                    soma += produto.preco;
+
+                    const item = document.createElement('div');
+                    item.className = 'item-carrinho';
+
+                    const nome = document.createElement('span');
+                    nome.textContent = produto.nome;
+
+                    const preco = document.createElement('strong');
+                    preco.textContent = formatarMoeda(produto.preco);
+
+                    const remover = document.createElement('button');
+                    remover.type = 'button';
+                    remover.textContent = 'Remover';
+                    remover.setAttribute('aria-label', 'Remover ' + produto.nome);
+                    remover.addEventListener('click', () => removerProduto(indice));
+
+                    item.append(nome, preco, remover);
+                    lista.appendChild(item);
+                });
+            }
+
+            totalElemento.textContent = 'Total: ' + formatarMoeda(soma);
+            contador.textContent = carrinho.length;
+        }
+
+        document.getElementById('form-compra').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            if (carrinho.length === 0) {
+                document.getElementById('mensagem').textContent =
+                    'Adicione pelo menos um produto ao carrinho antes de finalizar.';
+                return;
+            }
+
+            const nomeCliente = document.getElementById('nome').value.trim();
+            const pagamento = document.getElementById('pagamento').value;
+            const total = carrinho.reduce((soma, produto) => soma + produto.preco, 0);
+
+            document.getElementById('mensagem').textContent =
+                'Pedido registrado nesta demonstração, ' + nomeCliente +
+                '! Total: ' + formatarMoeda(total) +
+                '. Forma de pagamento escolhida: ' + pagamento +
+                '. Obrigado por comprar na BeachSport! 🏖️';
+
+            carrinho.length = 0;
+            atualizarCarrinho();
+            this.reset();
+        });
+    </script>
 </body>
 </html>
-
